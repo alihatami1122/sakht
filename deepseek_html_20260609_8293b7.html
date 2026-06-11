@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>درخواست های مردمی روستای زیبای سراوان</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tahoma', 'Segoe UI', 'IRANSans', Arial, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            direction: rtl;
+        }
+
+        .overlay {
+            background: rgba(0,0,0,0.6);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #0d0d0d 0%, #111111 100%);
+            border-radius: 25px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8), 0 0 0 1px rgba(212, 175, 55, 0.2);
+            overflow: hidden;
+            padding: 30px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .student-info-bar {
+            background: linear-gradient(135deg, #1a1205 0%, #0d0a02 100%);
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            padding: 15px 25px;
+            border-radius: 50px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            font-size: 14px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5), inset 0 1px 0 rgba(212, 175, 55, 0.2);
+        }
+
+        .student-info-item {
+            background: rgba(212, 175, 55, 0.12);
+            padding: 5px 15px;
+            border-radius: 30px;
+            border-right: 2px solid #d4af37;
+            font-weight: 500;
+        }
+
+        .quote-section {
+            background: linear-gradient(115deg, rgba(20, 15, 5, 0.8) 0%, rgba(10, 8, 3, 0.9) 100%);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            border-right: 5px solid #d4af37;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.6);
+        }
+
+        .leader-image {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #d4af37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            transition: transform 0.3s ease;
+        }
+        .leader-image:hover {
+            transform: scale(1.02);
+        }
+
+        .quote {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 10px;
+        }
+
+        .quote-author {
+            color: #d4af37;
+            font-weight: bold;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #d4af37;
+            font-size: 1.9rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #c0c0c0;
+            font-size: 1.1rem;
+            border-bottom: 1px dashed #d4af37;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 40px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: #1f1a0c;
+            color: #d4af37;
+            border: 1px solid #d4af37;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            background: #d4af37;
+            color: #0a0a0a;
+            box-shadow: 0 8px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-success, .btn-info {
+            background: #1f1a0c;
+            border-color: #d4af37;
+            color: #d4af37;
+        }
+        .btn-success:hover, .btn-info:hover {
+            background: #d4af37;
+            color: #000;
+        }
+
+        .btn-secondary {
+            background: #2a2418;
+            border-color: #aa8c3e;
+            color: #e6c875;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #14100a 0%, #0a0804 100%);
+            margin: 2% auto;
+            padding: 25px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 950px;
+            max-height: 88vh;
+            overflow-y: auto;
+            border: 1px solid #d4af37;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+        }
+
+        .close {
+            color: #d4af37;
+            float: left;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .close:hover {
+            color: #ffdf80;
+        }
+
+        .form-title {
+            color: #d4af37;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 12px;
+            margin-bottom: 25px;
+        }
+
+        .form-section {
+            margin-bottom: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 18px;
+            padding: 20px;
+        }
+
+        .section-title {
+            color: #d4af37;
+            margin-bottom: 18px;
+            padding-right: 12px;
+            border-right: 4px solid #d4af37;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+            color: #e6c875;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #5a4a22;
+            border-radius: 12px;
+            background: #0c0a06;
+            color: #f5e2b0;
+            font-family: inherit;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .address-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .printable-area {
+            display: none;
+        }
+
+        .response-item {
+            background: rgba(20, 16, 8, 0.8);
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-right: 4px solid #d4af37;
+            color: #ddd;
+        }
+
+        .response-item strong {
+            color: #d4af37;
+        }
+
+        .response-form {
+            background: rgba(0,0,0,0.6);
+            border: 1px solid #d4af37;
+            padding: 22px;
+            border-radius: 20px;
+            margin-top: 25px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 45px;
+            padding: 20px;
+            border-top: 1px solid #d4af37;
+            color: #b89a3e;
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 18px; }
+            .address-group { grid-template-columns: 1fr; }
+            .student-info-bar { flex-direction: column; align-items: center; text-align: center; }
+            h1 { font-size: 1.4rem; }
+        }
+    </style>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+    <div class="overlay">
+        <div class="container">
+
+            <!-- نوار اطلاعات دانشجویی - تاریخ به صورت پویا از امروز ایران -->
+            <div class="student-info-bar" id="studentInfoBar">
+                <span class="student-info-item">👤 محمد رضا علی جانی</span>
+                <span class="student-info-item">📚 کامپیوتر</span>
+                <span class="student-info-item">🎓 کاردانی</span>
+                <span class="student-info-item">👩‍🏫 استاد: فاطمه قناعتی</span>
+                <span class="student-info-item" id="dynamicDate">📅 در حال بارگذاری...</span>
+                <span class="student-info-item">📞 ۰۹۰۱۳۸۰۱۹۵۸</span>
+            </div>
+
+            <!-- باکس رهبر با عکس جدید -->
+            <section class="quote-section">
+                <img src="https://cdn.tabnak.ir/files/fa/news/1404/12/18/2256288_203.jpg" 
+                     alt="مقام معظم رهبری" 
+                     class="leader-image"
+                     onerror="this.onerror=null; this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Ali_Khamenei_at_home_office_cropped.jpg/150px-Ali_Khamenei_at_home_office_cropped.jpg';">
+                <div class="quote-content">
+                    <p class="quote">"نیروی انتظامی جمهوری اسلامی ایران باید همواره در خدمت مردم باشد و با برخوردی مناسب و قانونمند، امنیت و آسایش را برای جامعه به ارمغان آورد. عملکرد پلیس در قبال مردم باید مبتنی بر احترام، عدالت و خدمت‌رسایی باشد."</p>
+                    <p class="quote-author">— مقام معظم رهبری</p>
+                </div>
+            </section>
+
+            <header>
+                <h1>درخواست های مردمی روستای زیبای سراوان</h1>
+                <div class="subtitle">به فرمانده محترم پاسگاه سراوان</div>
+            </header>
+
+            <div class="button-container">
+                <button class="btn" id="openRequestBtn">📝 درخواست مستقیم مردم</button>
+                <button class="btn btn-success" id="viewResponsesBtn">✅ مشاهده پاسخ‌ها</button>
+                <button class="btn btn-info" id="viewSavedRequestsBtn">📂 درخواست‌های ذخیره شده</button>
+            </div>
+
+            <!-- Modal درخواست -->
+            <div id="requestModal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2 class="form-title">📋 فرم درخواست مردمی</h2>
+                    <form id="requestForm">
+                        <div class="form-section">
+                            <h3 class="section-title">مشخصات درخواست دهنده</h3>
+                            <div class="form-group"><label>نام و نام خانوادگی:</label><input type="text" id="fullName" required></div>
+                            <div class="form-group"><label>کد ملی:</label><input type="text" id="requesterNationalCode" required></div>
+                            <div class="form-group"><label>شماره درخواست:</label><input type="text" id="requestNumber" required></div>
+                            <div class="form-group"><label>تاریخ و ساعت:</label><input type="text" id="requestDate" readonly></div>
+                            <div class="form-group"><label>آدرس کامل:</label><textarea id="requesterAddress" required></textarea></div>
+                        </div>
+                        <div class="form-section">
+                            <h3 class="section-title">جزئیات درخواست</h3>
+                            <div class="form-group"><label>موضوع:</label><input type="text" id="requestSubject" required></div>
+                            <div class="form-group"><label>متن کامل:</label><textarea id="requestText" placeholder="متن درخواست..."></textarea>
+                            <button type="button" class="btn ai-button" id="generateTextBtn" style="margin-top:10px;">✨ تولید با هوش مصنوعی</button></div>
+                        </div>
+                        <div class="form-section">
+                            <h3 class="section-title">مشخصات طرف مقابل</h3>
+                            <div class="address-group">
+                                <div class="form-group"><label>نام:</label><input type="text" id="opponentName" placeholder="نام"></div>
+                                <div class="form-group"><label>کد ملی:</label><input type="text" id="opponentNationalCode" placeholder="کد ملی"></div>
+                            </div>
+                            <div class="form-group"><label>آدرس:</label><input type="text" id="opponentAddress" placeholder="آدرس"></div>
+                            <div class="form-group"><label>شماره تماس:</label><input type="text" id="opponentPhone" placeholder="شماره تماس"></div>
+                        </div>
+                        <div class="action-buttons">
+                            <button type="button" class="btn" id="printBtn">🖨 پرینت</button>
+                            <button type="button" class="btn btn-secondary" id="clearBtn">❌ بستن</button>
+                            <button type="button" class="btn btn-info" id="savePdfBtn">📄 ذخیره PDF</button>
+                            <button type="button" class="btn btn-success" id="sendToItaBtn">📱 ارسال به ایتا</button>
+                            <button type="button" class="btn" id="saveRequestBtn">💾 ذخیره</button>
+                        </div>
+                    </form>
+                    <div id="printableForm" class="printable-area">
+                        <h2 style="text-align:center; color:#d4af37;">درخواست مردمی سراوان</h2>
+                        <div><strong>نام:</strong> <span id="printFullName"></span></div>
+                        <div><strong>کد ملی:</strong> <span id="printRequesterNationalCode"></span></div>
+                        <div><strong>شماره:</strong> <span id="printRequestNumber"></span></div>
+                        <div><strong>تاریخ:</strong> <span id="printRequestDate"></span></div>
+                        <div><strong>آدرس:</strong> <span id="printRequesterAddress"></span></div>
+                        <div><strong>موضوع:</strong> <span id="printRequestSubject"></span></div>
+                        <div><strong>متن:</strong> <span id="printRequestText"></span></div>
+                        <div id="printOpponentDetails"></div>
+                        <div style="margin-top:30px;">امضاء: ................</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal پاسخ‌ها -->
+            <div id="responsesModal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2 class="form-title">📨 پاسخ‌های پاسگاه</h2>
+                    <div id="responsesList"></div>
+                    <div class="response-form" id="adminResponseForm">
+                        <h3 style="color:#d4af37;">ارسال پاسخ جدید</h3>
+                        <div class="form-group"><label>شماره درخواست:</label><input type="text" id="responseRequestNumber"></div>
+                        <div class="form-group"><label>آیدی مقصد:</label><select id="responseTargetId"><option value="@Samasanat">@Samasanat</option><option value="@Admin1">@Admin1</option></select></div>
+                        <div class="form-group"><label>متن پاسخ:</label><textarea id="responseText"></textarea></div>
+                        <button class="btn" id="submitResponseBtn">📤 ارسال</button>
+                    </div>
+                    <div class="button-container" style="margin-top:20px;">
+                        <button class="btn btn-secondary" id="closeResponsesBtn">بستن</button>
+                        <button class="btn" id="toggleResponseFormBtn">➕ ارسال جدید</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal درخواست‌های ذخیره شده -->
+            <div id="savedRequestsModal" class="modal">
+                <div class="modal-content">
+                    <span class="close">&times;</span>
+                    <h2 class="form-title">📂 درخواست‌های ذخیره شده</h2>
+                    <div id="savedRequestsList"></div>
+                    <button class="btn btn-secondary" id="closeSavedRequestsBtn">بستن</button>
+                </div>
+            </div>
+
+            <footer>
+                <p>✨ تم طلایی-مشکی | محمد رضا علی جانی - کامپیوتر کاردانی ✨</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // تابع تبدیل تاریخ میلادی به شمسی (امروز ایران)
+        function toPersianDate(date) {
+            const persianMonths = ["فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور", "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند"];
+            const calc = (year, month, day) => {
+                let greg = new Date(Date.UTC(year, month, day));
+                let d = new Date(greg.toLocaleString('en-US', {timeZone: 'Asia/Tehran'}));
+                let jd = Math.floor((d / 86400000) + 2440587.5);
+                let jy, jm, jd0;
+                jd0 = jd - 1948320.5;
+                let jy0 = Math.floor((jd0 - 1867216.25) / 36524.25);
+                let jy1 = jd0 - (jy0 + 1) + 1867216.25;
+                let jy2 = Math.floor((jy1 - 1) / 36524.25);
+                let jy3 = jy1 - jy2 * 36524.25;
+                let jy4 = Math.floor((jy3 - 1) / 1461);
+                let jy5 = jy3 - jy4 * 1461;
+                let jy6 = Math.floor((jy5 - 1) / 365);
+                let jy7 = jy5 - jy6 * 365;
+                let jy8 = jy4 * 4 + jy2 * 100 + jy0 * 10000 + jy6 + 1;
+                let jm1 = Math.floor((jy7 - 1) / 31);
+                let jm2 = jy7 - jm1 * 31;
+                jy = jy8;
+                jm = jm1 + 1;
+                let jd2 = jm2;
+                if (jm > 12) { jy += 1; jm = 1; jd2 = jm2; }
+                return { year: jy, month: persianMonths[jm-1], day: jd2 };
+            };
+            let utc = new Date(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate());
+            return calc(utc.getFullYear(), utc.getMonth(), utc.getDate());
+        }
+
+        function getCurrentPersianDateTime() {
+            const now = new Date();
+            const persian = toPersianDate(now);
+            const hours = now.getHours().toString().padStart(2,'0');
+            const minutes = now.getMinutes().toString().padStart(2,'0');
+            return `${persian.day} ${persian.month} ${persian.year} - ${hours}:${minutes}`;
+        }
+
+        // تنظیم تاریخ پویا در نوار اطلاعات و فیلد فرم
+        const persianNow = getCurrentPersianDateTime();
+        document.getElementById('dynamicDate').innerHTML = `📅 ${persianNow}`;
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const dateField = document.getElementById('requestDate');
+            if(dateField) dateField.value = persianNow;
+            if(!localStorage.getItem('requests')) localStorage.setItem('requests', JSON.stringify([]));
+            if(!localStorage.getItem('responses')) localStorage.setItem('responses', JSON.stringify([]));
+        });
+
+        // مابقی کدهای مدال و دکمه‌ها (همانند قبل و کامل)
+        const requestModal = document.getElementById('requestModal');
+        const responsesModal = document.getElementById('responsesModal');
+        const savedModal = document.getElementById('savedRequestsModal');
+        document.getElementById('openRequestBtn').onclick = () => requestModal.style.display = 'block';
+        document.getElementById('viewResponsesBtn').onclick = () => { loadResponses(); responsesModal.style.display = 'block'; };
+        document.getElementById('viewSavedRequestsBtn').onclick = () => { loadSavedRequests(); savedModal.style.display = 'block'; };
+        document.querySelectorAll('.close').forEach(c => c.onclick = () => {
+            requestModal.style.display = 'none'; responsesModal.style.display = 'none'; savedModal.style.display = 'none';
+        });
+        document.getElementById('clearBtn').onclick = () => { document.getElementById('requestForm').reset(); requestModal.style.display = 'none'; };
+        document.getElementById('closeResponsesBtn').onclick = () => responsesModal.style.display = 'none';
+        document.getElementById('closeSavedRequestsBtn').onclick = () => savedModal.style.display = 'none';
+
+        document.getElementById('generateTextBtn')?.addEventListener('click', () => {
+            const subj = document.getElementById('requestSubject').value;
+            if(!subj) return alert('ابتدا موضوع را وارد کنید');
+            document.getElementById('requestText').value = `با سلام، اینجانب ${document.getElementById('fullName').value || '........'} با کد ملی ${document.getElementById('requesterNationalCode').value || '....'} ساکن سراوان، درخواست رسیدگی به "${subj}" را دارم.`;
+        });
+
+        document.getElementById('printBtn')?.addEventListener('click', () => {
+            ['fullName','requesterNationalCode','requestNumber','requestDate','requesterAddress','requestSubject','requestText'].forEach(f => 
+                document.getElementById(`print${f.charAt(0).toUpperCase()+f.slice(1)}`).innerText = document.getElementById(f).value);
+            document.getElementById('printOpponentDetails').innerHTML = `<div>طرف مقابل: ${document.getElementById('opponentName').value || '-'}</div>`;
+            const printContent = document.getElementById('printableForm').innerHTML;
+            const win = window.open('', '_blank');
+            win.document.write(`<html><head><title>پرینت</title><style>body{font-family:Tahoma;padding:20px;}</style></head><body>${printContent}</body></html>`);
+            win.print();
+        });
+
+        document.getElementById('savePdfBtn')?.addEventListener('click', async () => {
+            const el = document.getElementById('printableForm');
+            ['fullName','requesterNationalCode','requestNumber','requestDate','requesterAddress','requestSubject','requestText'].forEach(f => 
+                document.getElementById(`print${f.charAt(0).toUpperCase()+f.slice(1)}`).innerText = document.getElementById(f).value);
+            const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#0a0804' });
+            const img = canvas.toDataURL('image/png');
+            const { jsPDF } = window.jspdf;
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            pdf.addImage(img, 'PNG', 0, 0, 210, (canvas.height * 210) / canvas.width);
+            pdf.save(`درخواست_${document.getElementById('requestNumber').value}.pdf`);
+        });
+
+        document.getElementById('saveRequestBtn')?.addEventListener('click', () => {
+            const req = { id: Date.now(), fullName: document.getElementById('fullName').value, nationalCode: document.getElementById('requesterNationalCode').value, requestNumber: document.getElementById('requestNumber').value, date: persianNow, text: document.getElementById('requestText').value };
+            let list = JSON.parse(localStorage.getItem('requests'));
+            list.push(req);
+            localStorage.setItem('requests', JSON.stringify(list));
+            alert('ذخیره شد');
+        });
+
+        function loadSavedRequests() {
+            const reqs = JSON.parse(localStorage.getItem('requests') || '[]');
+            const container = document.getElementById('savedRequestsList');
+            if(!reqs.length) { container.innerHTML = '<p style="text-align:center;">هیچ درخواستی نیست</p>'; return; }
+            container.innerHTML = reqs.map(r => `<div class="response-item"><strong>${r.requestNumber}</strong> - ${r.fullName}<br>${(r.text || '').substring(0,80)}</div>`).join('');
+        }
+
+        function loadResponses() {
+            const resps = JSON.parse(localStorage.getItem('responses') || '[]');
+            const container = document.getElementById('responsesList');
+            if(!resps.length) { container.innerHTML = '<p style="text-align:center;">پاسخی ثبت نشده</p>'; return; }
+            container.innerHTML = resps.map(r => `<div class="response-item"><strong>شماره: ${r.requestNumber}</strong><br>${r.text}</div>`).join('');
+        }
+
+        document.getElementById('submitResponseBtn')?.addEventListener('click', () => {
+            const rn = document.getElementById('responseRequestNumber').value;
+            const txt = document.getElementById('responseText').value;
+            if(!rn || !txt) return alert('شماره و متن پاسخ را وارد کنید');
+            let resps = JSON.parse(localStorage.getItem('responses'));
+            resps.push({ requestNumber: rn, text: txt, date: new Date().toLocaleString('fa-IR') });
+            localStorage.setItem('responses', JSON.stringify(resps));
+            alert('پاسخ ثبت شد');
+            document.getElementById('responseRequestNumber').value = '';
+            document.getElementById('responseText').value = '';
+            loadResponses();
+        });
+        document.getElementById('sendToItaBtn')?.addEventListener('click', () => alert('اطلاعات را کپی کرده و در ایتا ارسال کنید.'));
+        document.getElementById('toggleResponseFormBtn')?.addEventListener('click', () => {
+            const f = document.getElementById('adminResponseForm');
+            f.style.display = f.style.display === 'none' ? 'block' : 'none';
+        });
+        window.onclick = (e) => { if(e.target === requestModal) requestModal.style.display = 'none'; if(e.target === responsesModal) responsesModal.style.display = 'none'; if(e.target === savedModal) savedModal.style.display = 'none'; };
+    </script>
+</body>
+</html>
